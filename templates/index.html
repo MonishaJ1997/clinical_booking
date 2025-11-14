@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mt-5">
+  <h2 class="fw-bold text-primary">Welcome to Our Clinic</h2>
+  <p class="text-muted">Book your appointment online with our expert doctors.</p>
+  <a href="{{ url_for('book') }}" class="btn btn-success btn-lg">Book Appointment</a>
+  <a href="{{ url_for('doctor_login') }}" class="btn btn-outline-primary btn-lg ms-2">Doctor Login</a>
+</div>
+
+<hr class="my-5">
+
+<h4 class="text-center text-secondary">Available Doctors</h4>
+<div class="row mt-4">
+  {% for doctor in doctors %}
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body text-center">
+        <h5 class="card-title">{{ doctor.name }}</h5>
+        <p class="card-text text-muted">{{ doctor.specialization }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h3 class="text-primary text-center mb-4">Dr. {{ doctor.name }}'s Dashboard</h3>
+
+  {% if appointments %}
+  <table class="table table-bordered table-hover shadow-sm">
+    <thead class="table-primary">
+      <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in appointments %}
+      <tr>
+        <td>{{ a.patient_name }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.time }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+          <a href="{{ url_for('remind', id=a.id) }}" class="btn btn-outline-info btn-sm">Send Reminder</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div class="alert alert-warning text-center">No appointments yet.</div>
+  {% endif %}
+
+  <div class="text-center mt-3">
+    <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+  </div>
+</div>
+{% endblock %}
